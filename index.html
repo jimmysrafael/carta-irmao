@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta para Meu Irmão</title>
+
+    <link rel="icon" type="image/png" href="https://img.icons8.com/emoji/48/busts-in-silhouette.png">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #e5e5e5, #ffffff);
+            overflow-x: hidden;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        /* Imagens flutuantes */
+        .floating-img {
+            position: absolute;
+            width: 160px;
+            opacity: 0.7;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .img1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .img2 { bottom: 15%; right: 8%; animation-delay: 1.5s; }
+        .img3 { top: 20%; right: 20%; animation-delay: 0.7s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Seção da carta */
+        section {
+            max-width: 800px;
+            margin: 100px auto;
+            padding: 40px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1s ease;
+        }
+
+        section.show {
+            opacity: 1;
+            transform: translateY(0px);
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 2rem;
+        }
+
+        section p {
+            font-size: 1.1rem;
+            line-height: 1.7rem;
+            white-space: pre-line;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 1rem;
+            opacity: 0.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0px); }
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.3rem; }
+            .floating-img { width: 110px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Para o meu irmão</h1>
+        <p>Uma mensagem do coração, só para você.</p>
+
+        <!-- Imagens flutuantes (coloque fotos de vocês dois se quiser) -->
+        <img src="./img/img-01.jpg" class="floating-img img1" alt="">
+        <img src="./img/img-02.jpg" class="floating-img img2" alt="">
+        <img src="./img/img-03.jpg" class="floating-img img3" alt="">
+    </header>
+
+    <section id="carta">
+        <h2>Carta para Você</h2>
+        <p>
+Fala, Zé do Bebel,
+
+Quero começar te parabenizando por essa etapa tão importante na sua vida — e pode ter certeza de que muitas outras ainda virão. Tenho muito orgulho de você, meu irmão. Vejo de perto o seu empenho, a sua dedicação, o seu nervosismo, a sua coragem, o seu medo… e mesmo diante de todas essas emoções, você segue firme, de cabeça erguida. Continue assim, porque o seu futuro será brilhante.
+
+Como seu irmão e amigo, eu vou estar sempre aqui — para comemorar, apoiar, chorar, sorrir e caminhar com você em cada etapa e fase da sua vida.
+
+Você merece o mundo, e eu acredito de verdade no homem que você está se tornando.
+
+Com carinho,
+Jimmys do bebel.
+        </p>
+    </section>
+
+    <footer>
+        Feito com ❤️ especialmente para você.
+    </footer>
+
+    <script>
+        // Efeito de revelar a carta ao rolar a página
+        const carta = document.getElementById("carta");
+
+        window.addEventListener("scroll", () => {
+            const posicao = carta.getBoundingClientRect().top;
+            const alturaTela = window.innerHeight;
+
+            if (posicao < alturaTela - 100) {
+                carta.classList.add("show");
+            }
+        });
+    </script>
+
+</body>
+</html>
